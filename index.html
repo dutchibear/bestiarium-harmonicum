@@ -24,8 +24,13 @@
   #act-i:before,#act-ii:before{clip-path:polygon(0 0,14% 0,13.4% 9%,12.9% 16%,12.2% 23%,11.1% 30%,10.2% 35%,9.4% 40%,8.2% 45%,6.9% 50%,5.5% 55%,3.9% 59%,3.7% 61%,4.7% 68%,5.6% 76%,6.5% 85%,7.2% 94%,7.7% 100%,0 100%)}
   #act-i:after,#act-ii:after{clip-path:polygon(100% 0,86% 0,86.6% 9%,87.1% 16%,87.8% 23%,88.9% 30%,89.8% 35%,90.6% 40%,91.8% 45%,93.1% 50%,94.5% 55%,96.1% 59%,96.3% 61%,95.3% 68%,94.4% 76%,93.5% 85%,92.8% 94%,92.3% 100%,100% 100%)}
 }
+
+/* Discreet back-to-top control for long acts and direct scene/QR visits. */
+.back-to-top{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:100;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#e7c98a,#ad8344);color:#45212a;border:1px solid #95703c;box-shadow:0 3px 12px #351a2850,inset 0 0 0 3px #e9d29d,inset 0 0 0 4px #9d763d;text-decoration:none;font:600 28px/1 system-ui,sans-serif}
+.back-to-top[hidden]{display:none}.back-to-top:hover{background:#f1d59c;color:#34151e}.back-to-top:focus-visible{outline:3px solid #652c36;outline-offset:4px}
+@media(max-width:550px){.back-to-top{width:48px;height:48px;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));font-size:26px}}
 </style></head>
-<body><header class="top"><nav aria-label="Main navigation"><a class="brand" href="#home">Bestiarium Harmonicum</a><div class="navlinks"><a href="#home">The Libretto</a><a href="#cast">The Performers</a><a href="#behind-the-curtain">Behind the Curtain</a></div></nav></header>
+<body><header class="top" id="page-top" tabindex="-1"><nav aria-label="Main navigation"><a class="brand" href="#home">Bestiarium Harmonicum</a><div class="navlinks"><a href="#home">The Libretto</a><a href="#cast">The Performers</a><a href="#behind-the-curtain">Behind the Curtain</a></div></nav></header>
 <main id="home"><section class="hero"><img class="cover" src="cover.jpg" width="834" height="1179" alt="Bestiarium Harmonicum — original burgundy and gold illustrated book cover"><div class="hero-copy"><p class="ornament" aria-hidden="true">❦</p><p class="eyebrow">IN FOUR ACTS</p><h1>Bestiarium Harmonicum</h1><p class="subtitle">An Opera in Ceramics</p><p class="byline">Poetry &amp; Ceramic works by Reunne Green</p><p class="intro">Inspired by a live performance of Wolfgang Amadeus Mozart’s Symphony No. 38 in D major, <i>Prague</i> (K. 504), a company of fourteen animal performers explores the interplay of music, movement and the natural world.</p><a class="button" href="#cast">Meet the performers</a></div></section>
 <section id="cast" aria-label="The Performers"><div class="cast-head"><p class="eyebrow">DRAMATIS PERSONÆ</p><h2>The Performers</h2><p>Follow the opera in four acts. Each performer is accompanied by a detail from their illustrated portrait and its musical association. The listening experience is being prepared.</p><nav class="act-nav" aria-label="Choose an act"><a href="#act-i">Act I</a><a href="#act-ii">Act II</a><a href="#act-iii">Act III</a><a href="#act-iv">Act IV</a></nav></div><section class="act" id="act-i"><h2>Act I</h2><div class="act-rule" aria-hidden="true">❦</div><div class="grid"><article class="performer" id="the-showman">
   <div class="plate"><img src="the-showman-cutout.webp" width="420" height="512" loading="lazy" alt="Illustration detail of Carola’s Parotia"></div>
@@ -98,4 +103,8 @@
     player.addEventListener('error',()=>{player.hidden=true;let note=panel.querySelector('.note');note.textContent='Audio is temporarily unavailable.';note.hidden=false;});
   });
 })();
-</script></body></html>
+</script><a class="back-to-top" href="#page-top" aria-label="Back to top" title="Back to top" hidden><span aria-hidden="true">↑</span></a>
+<script>
+(()=>{const control=document.querySelector('.back-to-top');const hero=document.querySelector('.hero');const update=()=>{control.hidden=hero.getBoundingClientRect().bottom>100};window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);window.addEventListener('pageshow',update);window.addEventListener('load',update);update()})();
+</script>
+</body></html>
