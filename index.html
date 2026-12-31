@@ -17,6 +17,13 @@
 
 @media(min-width:1051px){#act-i,#act-ii{padding-left:clamp(65px,7vw,102px);padding-right:clamp(65px,7vw,102px)}#act-i .performer h3,#act-ii .performer h3{font-size:clamp(20px,1.8vw,25px)}#act-i .card-body,#act-ii .card-body{padding-left:9px;padding-right:9px}}
 @media(min-width:851px) and (max-width:1050px){#act-i,#act-ii{padding-left:70px;padding-right:70px}#act-i .grid,#act-ii .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Foreground velvet drapes: keep outer portrait corners behind the proscenium. */
+@media(min-width:1051px){
+  #act-i:before,#act-i:after,#act-ii:before,#act-ii:after{content:"";position:absolute;inset:0;background:inherit;pointer-events:none;z-index:5}
+  #act-i:before,#act-ii:before{clip-path:polygon(0 0,14% 0,13.4% 9%,12.9% 16%,12.2% 23%,11.1% 30%,10.2% 35%,9.4% 40%,8.2% 45%,6.9% 50%,5.5% 55%,3.9% 59%,3.7% 61%,4.7% 68%,5.6% 76%,6.5% 85%,7.2% 94%,7.7% 100%,0 100%)}
+  #act-i:after,#act-ii:after{clip-path:polygon(100% 0,86% 0,86.6% 9%,87.1% 16%,87.8% 23%,88.9% 30%,89.8% 35%,90.6% 40%,91.8% 45%,93.1% 50%,94.5% 55%,96.1% 59%,96.3% 61%,95.3% 68%,94.4% 76%,93.5% 85%,92.8% 94%,92.3% 100%,100% 100%)}
+}
 </style></head>
 <body><header class="top"><nav aria-label="Main navigation"><a class="brand" href="#home">Bestiarium Harmonicum</a><div class="navlinks"><a href="#home">The Libretto</a><a href="#cast">The Performers</a><a href="#behind-the-curtain">Behind the Curtain</a></div></nav></header>
 <main id="home"><section class="hero"><img class="cover" src="cover.jpg" width="834" height="1179" alt="Bestiarium Harmonicum — original burgundy and gold illustrated book cover"><div class="hero-copy"><p class="ornament" aria-hidden="true">❦</p><p class="eyebrow">IN FOUR ACTS</p><h1>Bestiarium Harmonicum</h1><p class="subtitle">An Opera in Ceramics</p><p class="byline">Poetry &amp; Ceramic works by Reunne Green</p><p class="intro">Inspired by a live performance of Wolfgang Amadeus Mozart’s Symphony No. 38 in D major, <i>Prague</i> (K. 504), a company of fourteen animal performers explores the interplay of music, movement and the natural world.</p><a class="button" href="#cast">Meet the performers</a></div></section>
